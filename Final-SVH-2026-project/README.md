@@ -1,103 +1,109 @@
-# 🕌 Temple Income & Vedic Crowd Surge Forecasting System
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,35:1D4ED8,70:7C3AED,100:DB2777&height=210&section=header&text=Temple%20Intelligence%20Suite&fontSize=38&fontColor=FFFFFF&fontAlignY=38" width="100%" alt="Temple Intelligence Suite">
+</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white&style=for-the-badge">
+  <img src="https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white&style=for-the-badge">
+  <img src="https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white&style=for-the-badge">
+  <img src="https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white&style=for-the-badge">
+  <img src="https://img.shields.io/github/stars/aditya25bcy10173-a11y/M-L-Projects?style=for-the-badge&logo=github&label=Portfolio%20stars&color=F59E0B">
+</p>
 
-An end-to-end, AI-powered system designed to analyze temple finances and forecast devotee crowd surges. This repository contains the complete preprocessing pipelines, model architectures (LightGBM and PyTorch Multi-Layer Perceptrons), evaluation metrics, and a unified interactive **Streamlit** dashboard.
+# Temple Income Classification & Crowd Forecasting
 
----
+This repository contains two related ML workstreams: temple income-category classification from temple metadata, and a multi-output neural network for estimating crowd footfall alongside temperature and rainfall. It includes notebooks, training scripts, saved model/preprocessing artifacts, and metric visualizations.
 
-## 🌟 Key Features
+## Project modules
 
-### 1. 🔮 Temple Income Classifier
-* **Objective**: Classify temples in Tamil Nadu into their official 12A annual income brackets based on temple properties.
-* **Dual-Model Support**:
-  * **Tuned LightGBM Classifier**: Incorporates regional pincode prefix feature engineering and TF-IDF text features (500 features) from temple names to achieve **88.91% Accuracy**.
-  * **PyTorch MLP Classifier**: A deep Multi-Layer Perceptron (Input $\rightarrow$ 512 $\rightarrow$ 256 $\rightarrow$ 128 $\rightarrow$ 64 $\rightarrow$ Outputs) utilizing **weighted cross-entropy loss** (inversing class frequency) to boost minority class detection (recall for high-income class `46_iii` is boosted to **34.0%**).
+### 1. Temple income classification
+- Reads the consolidated Tamil Nadu temple spreadsheet.
+- Cleans categorical fields and derives a three-digit pincode prefix.
+- Combines one-hot encoded categorical features with TF-IDF temple-name features.
+- Compares LightGBM, XGBoost, and CatBoost classifiers; separate scripts train additional models.
+- Saves fitted model/preprocessing artifacts and diagnostic plots.
 
-### 2. ⛈️ Deep Learning Crowd & Weather Forecaster
-* **Objective**: Predict daily devotee crowd footfall, temperature, and rainfall simultaneously.
-* **Architecture**: A PyTorch **Multi-Task Neural Network** mapping shared latent spaces (size 64) through dense blocks to separate prediction heads.
-* **Custom Loss formulation**: Uses **Huber Loss (Smooth L1)** for robust handling of extreme crowd outliers during festivals, optimized using task weights:
-  $$\mathcal{L}_{\text{total}} = 1.5 \cdot \mathcal{L}_{\text{footfall}} + 1.0 \cdot \mathcal{L}_{\text{temp}} + 0.5 \cdot \mathcal{L}_{\text{rain}}$$
-* **Accuracy**: Achieves an exceptional **Footfall $R^2$ score of 94.55%** (MAE: 2,855 devotees).
+### 2. Crowd and weather forecasting
+- Uses temple, calendar, weekend/holiday, and festival-related inputs.
+- Trains a PyTorch multi-task network with shared dense layers and separate output heads for footfall, temperature, and rainfall.
+- Includes baseline and optimized training scripts plus saved weights and preprocessors.
 
-### 3. 🎨 Glassmorphic Streamlit Dashboard (UI/UX)
-* Features 5 interactive tabs:
-  1. **🔮 Predict Income Category**: Interactive interface to run predictions using either LightGBM or PyTorch MLP models, with autocomplete search indexing.
-  2. **⛈️ Crowd & Weather Forecast (DL)**: Forecaster using the PyTorch Multi-Task model to generate real-time crowd metrics and active safety advisories.
-  3. **📊 Temple Model Performance**: Diagnostic confusion matrix and feature importances for the classifiers.
-  4. **📈 Deep Learning Performance**: Diagnostics showing scatter plots of actual vs. predicted values for footfalls.
-  5. **🗂️ Dataset Explorer**: Raw dataset search tabs.
+## Architecture
 
----
+```mermaid
+flowchart TD
+  A[Temple metadata spreadsheet] --> B[Cleaning and feature engineering]
+  B --> C[One-hot + TF-IDF preprocessing]
+  C --> D[Boosted classifier comparison]
+  D --> E[Saved income model and diagnostics]
+  F[Historical crowd CSV] --> G[Calendar / categorical preprocessing]
+  G --> H[PyTorch shared representation]
+  H --> I[Footfall head]
+  H --> J[Temperature head]
+  H --> K[Rainfall head]
+  I --> L[Saved model, metrics and plots]
+  J --> L
+  K --> L
+```
 
-## 🗂️ Repository Structure
+## Repository structure
 
-```directory
+```text
+Final-SVH-2026-project/
+├── app.py                         # Dashboard entry point
 ├── data/
-│   ├── tn_temples_consolidated.xlsx     # Tamil Nadu temples dataset
-│   └── historical_crowd_data.csv       # Historical crowd & weather dataset
-│
-├── notebooks/
-│   ├── temple_training_pipeline.ipynb   # Income classification Jupyter Notebook
-│   └── crowd_prediction_pipeline.ipynb # PyTorch deep learning crowd prediction Notebook
-│
-├── temple_income/
-│   ├── train_dl_classifier.py          # PyTorch MLP classification training script
-│   ├── train_boosted.py                # Preprocessing and LightGBM/XGBoost training script
-│   ├── train_rf.py                     # Baseline Random Forest classifier script
-│   ├── generate_boosted_fi.py          # Script exporting classification feature importances
-│   ├── inspect_data.py                 # Basic structural data inspector
-│   └── inspect_details.py              # Detailed column value counts script
-│
-├── crowd_forecast/
-│   ├── train_dl_optimized.py           # Optimized PyTorch MLP training script
-│   ├── train_dl.py                     # Baseline PyTorch NN training script
-│   ├── inspect_crowd_data.py           # Structural inspector for crowd CSV
-│   └── check_dl.py                     # Script verifying PyTorch CPU version
-│
-├── models/
-│   ├── temple_boosted_model.joblib      # Serialized LightGBM pipeline weights
-│   ├── temple_dl_model.pth             # Saved PyTorch MLP weights state dict
-│   ├── temple_dl_preprocessor.joblib   # Pickled PyTorch label encoders & preprocessors
-│   ├── crowd_dl_model.pth              # Saved PyTorch Multi-Task regressor weights
-│   └── dl_preprocessor.joblib          # Pickled target/feature transformers for crowd
-│
-├── metrics/
-│   ├── confusion_matrix_boosted.png    # LightGBM classification confusion matrix
-│   ├── confusion_matrix_dl.png         # PyTorch classification confusion matrix
-│   ├── feature_importance_boosted.png  # LightGBM feature weight bar chart
-│   ├── dl_predictions_comparison_optimized.png # PyTorch crowd predictions scatter plot
-│   ├── temple_dl_metrics.txt           # PyTorch classification metrics
-│   ├── dl_metrics_optimized.txt        # PyTorch crowd regression metrics
-│   └── metrics_boosted.txt             # LightGBM classification metrics
-│
-├── app.py                              # Streamlit frontend app
-└── .gitignore                          # Standard git ignore definitions
+│   ├── historical_crowd_data.csv
+│   └── tn_temples_consolidated.xlsx
+├── temple_income/                 # Classification training and inspection scripts
+├── crowd_forecast/                # Multi-task neural-network training scripts
+├── notebooks/                     # Experiment and training notebooks
+├── models/                         # Serialized model and preprocessing artifacts
+└── metrics/                        # Evaluation text files and plots
 ```
 
----
+## Setup
 
-## 🚀 Installation & Running
+**Prerequisites:** Python 3.10+ recommended. Create and activate a virtual environment:
 
-### 1. Install Dependencies
-Run the command below to install all necessary machine learning and visualization packages:
 ```bash
-pip install streamlit pandas numpy scikit-learn lightgbm xgboost catboost torch openpyxl joblib plotly matplotlib seaborn
+python -m venv .venv
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+# macOS / Linux
+source .venv/bin/activate
 ```
 
-### 2. Run the Dashboard
-Start the local Streamlit web server:
-```bash
-python -m streamlit run app.py
-```
-Open **[http://localhost:8501](http://localhost:8501)** in your browser to interact with the dashboard.
+Install the libraries used by the notebooks and training scripts:
 
-### 3. Training the Models Manually
-To retrain or tune the models, run:
 ```bash
-# Train Classifier Models
+pip install pandas numpy openpyxl scikit-learn torch joblib matplotlib seaborn lightgbm xgboost catboost streamlit
+```
+
+Open a notebook:
+
+```bash
+jupyter notebook
+```
+
+Run a training script from the repository root after placing the corresponding dataset at the expected path:
+
+```bash
 python temple_income/train_boosted.py
-python temple_income/train_dl_classifier.py
-
-# Train Crowd Forecaster Model
 python crowd_forecast/train_dl_optimized.py
 ```
+
+> **Path note:** Some training scripts currently contain machine-specific absolute Windows paths for their input and output directories. Update those paths to local relative paths before running them on another machine. The README does not silently change the scripts.
+
+## Data and evaluation
+
+- The project expects `tn_temples_consolidated.xlsx` and `historical_crowd_data.csv` under `data/` for a portable root-based workflow; verify each script's configured path before execution.
+- Evaluation artifacts are available under `metrics/`. Re-run experiments from a clean environment before quoting results.
+- The baseline crowd script fits preprocessing and target scalers before its train/test split; this can leak test-set information. Prefer splitting first and fitting every transformer on training data only.
+- The crowd training baseline uses a random split. For forecasting use cases, a chronological holdout is generally more representative.
+
+## Responsible use
+
+Crowd estimates and income categories are model outputs, not authoritative operational or financial decisions. Validate on current, representative data before deployment.
+
+## License
+
+No project-specific license file was identified.
