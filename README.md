@@ -21,7 +21,7 @@ flowchart TD
     B --> B3[Grid Search]
     C --> C1[ANN / Iris]
     C --> C2[Deep Learning Basics]
-    D --> D1[AI Early Detector]
+    D --> D1[EarlyDetect prototype]
     D --> D2[DarshanSetu]
     D --> D3[Your Guard]
     D --> D4[Posture Pal]
@@ -29,30 +29,30 @@ flowchart TD
     E --> E2[Traffic Predictor]
 ```
 
-## Projects
+## Project catalogue
 
-| Project directory | Area | Entry point |
+| Project | Focus | Documentation |
 |---|---|---|
-| [Final-SVH-2026-project](./Final-SVH-2026-project/) | Temple income classification, crowd/weather forecasting, Streamlit dashboard | [Project README](./Final-SVH-2026-project/README.md) |
-| [Traffic-Predictor-project](./Traffic-Predictor-project/) | Traffic intelligence dashboard and predictive modeling | [Project README](./Traffic-Predictor-project/README.md) |
-| [AI Early Detector main](./AI%20Early%20Detector%20main/) | Applied AI / early-detection application | [Source directory](./AI%20Early%20Detector%20main/) |
+| [Final-SVH-2026-project](./Final-SVH-2026-project/) | Temple income classification, crowd/weather forecasting, Streamlit dashboard | [README](./Final-SVH-2026-project/README.md) |
+| [Traffic-Predictor-project](./Traffic-Predictor-project/) | Traffic intelligence dashboard and predictive modeling | [README](./Traffic-Predictor-project/README.md) |
+| [Heart-prediction](./Heart-prediction/heart%20pridiction/) | KNN-based tabular inference demo | [README](./Heart-prediction/heart%20pridiction/README.md) |
+| [Titanic-ml--3-project](./Titanic-ml--3-project/) | Titanic survival classification and model comparison | [README](./Titanic-ml--3-project/README.md) |
+| [Grish-search-](./Grish-search-/) | Iris model selection and hyperparameter search | [README](./Grish-search-/README.md) |
+| [M-L-practice-project-1](./M-L-practice-project-1/) | Insurance charges EDA and linear regression | [README](./M-L-practice-project-1/README.md) |
+| [ML-project-2-](./ML-project-2-/) | Ford used-car price analysis and regression | [README](./ML-project-2-/README.md) |
+| [SMS](./SMS/) | SMS scam/spam text-classification experiments | [README](./SMS/README.md) |
+| [URL_Detector](./URL_Detector/) | Random Forest phishing URL classification | [README](./URL_Detector/README.md) |
+| [AI Early Detector main](./AI%20Early%20Detector%20main/) | Applied early-detection web prototype | [Source directory](./AI%20Early%20Detector%20main/) |
 | [DarshanSetu-main](./DarshanSetu-main/) | Multi-component application with an ML engine | [Source directory](./DarshanSetu-main/) |
-| [Heart-prediction](./Heart-prediction/) | Classification experiment | [Source directory](./Heart-prediction/) |
-| [Titanic-ml--3-project](./Titanic-ml--3-project/) | Tabular ML notebook | [Notebook directory](./Titanic-ml--3-project/) |
-| [Grish-search-](./Grish-search-/) | Grid-search experiment | [Notebook directory](./Grish-search-/) |
-| [M-L-practice-project-1](./M-L-practice-project-1/) | ML practice notebook | [Notebook directory](./M-L-practice-project-1/) |
-| [ML-project-2-](./ML-project-2-/) | ML practice notebook | [Notebook directory](./ML-project-2-/) |
-| [SMS](./SMS/) | SMS text-classification experiment | [Project directory](./SMS/) |
-| [URL_Detector](./URL_Detector/) | URL classification / detection experiment | [Project directory](./URL_Detector/) |
-| [Your-Guard](./Your-Guard/) | Applied AI web application | [Project README](./Your-Guard/README.md) |
-| [posture-pal](./posture-pal/) | Posture-focused application | [Project README](./posture-pal/README.md) |
-| [SVH-final-dashboard](./SVH-final-dashboard/) | Dashboard frontend | [Project directory](./SVH-final-dashboard/) |
+| [Your-Guard](./Your-Guard/) | Applied AI web application | [README](./Your-Guard/README.md) |
+| [posture-pal](./posture-pal/) | Posture-focused application | [README](./posture-pal/README.md) |
+| [SVH-final-dashboard](./SVH-final-dashboard/) | Dashboard frontend | [Source directory](./SVH-final-dashboard/) |
 
 ## Suggested exploration order
 
-1. Start with **Final-SVH-2026-project** for an end-to-end ML/DL application with model artifacts, metrics, and a dashboard.
+1. Start with **Final-SVH-2026-project** for an end-to-end ML/DL application with model artifacts, evaluation assets, and a dashboard.
 2. Explore **Traffic-Predictor-project** for a Streamlit application combining model inference and recommendation workflows.
-3. Review the smaller notebook projects to understand preprocessing, training, and evaluation fundamentals.
+3. Review the smaller notebooks to understand preprocessing, feature engineering, model selection, and evaluation.
 4. Explore the applied application folders for full-stack integration patterns.
 
 ## Working with notebooks
