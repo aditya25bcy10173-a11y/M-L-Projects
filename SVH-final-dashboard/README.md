@@ -1,16 +1,94 @@
-# React + Vite
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,35:1D4ED8,70:7C3AED,100:DB2777&height=190&section=header&text=SVH%20Operations%20Dashboard&fontSize=36&fontColor=FFFFFF&fontAlignY=38" width="100%" alt="SVH operations dashboard">
+</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black&style=for-the-badge">
+  <img src="https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white&style=for-the-badge">
+  <img src="https://img.shields.io/badge/Recharts-visualization-22A699?style=for-the-badge">
+  <img src="https://img.shields.io/github/stars/aditya25bcy10173-a11y/M-L-Projects?style=for-the-badge&logo=github&label=Portfolio%20stars&color=F59E0B">
+</p>
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+# SVH Final Dashboard
 
-Currently, two official plugins are available:
+A React-based dashboard interface for the SVH / temple-operations project. The current frontend is composed of overview panels, map and alert components, metric visualizations, and language strings.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features present in the frontend
 
-## React Compiler
+- Dashboard header and navigation components.
+- Situation overview and metric/chart panels.
+- Interactive map component.
+- Live-alert presentation component.
+- Module navigation and translated UI strings.
+- Responsive React interface built with Vite.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+> This repository path contains the dashboard frontend. It does not itself include the ML training pipeline or model inference service; see the sibling project folders in the parent repository for those components.
 
-## Expanding the Oxlint configuration
+## UI flow
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```mermaid
+flowchart TD
+  A[Browser] --> B[React application]
+  B --> C[Header and module navigation]
+  B --> D[Situation overview]
+  B --> E[Metrics and charts]
+  B --> F[Interactive map]
+  B --> G[Alert panel]
+  B --> H[Translation strings]
+```
+
+## Stack
+
+- React 19 and React DOM
+- Vite with React plugin
+- Recharts for charts
+- Lucide React for icons
+- Oxlint for linting
+
+## Project structure
+
+```text
+SVH-final-dashboard/
+├── public/                 # Static public assets
+├── src/
+│   ├── assets/             # Images and static assets
+│   ├── components/         # Dashboard UI components
+│   ├── utils/
+│   │   └── translations.js # UI translation dictionary
+│   ├── App.jsx
+│   ├── App.css
+│   ├── index.css
+│   └── main.jsx
+├── package.json
+└── vite.config.js
+```
+
+## Run locally
+
+**Prerequisites:** Node.js and npm.
+
+```bash
+cd SVH-final-dashboard
+npm install
+npm run dev
+```
+
+Production build and preview:
+
+```bash
+npm run build
+npm run preview
+```
+
+Lint:
+
+```bash
+npm run lint
+```
+
+## Integration notes
+
+The dashboard components currently present visualizations and interface states. Connect them to a verified backend/API before describing any values as live operational telemetry. Do not present sample/static data as real-time government or transport data.
+
+## License
+
+No project-specific license file was identified.
