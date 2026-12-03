@@ -1,5 +1,16 @@
 # Machine Learning & AI Project Portfolio
 
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,35:1D4ED8,70:7C3AED,100:DB2777&height=190&section=header&text=Machine+Learning+%26+AI+Portfolio&fontSize=34&fontColor=FFFFFF&fontAlignY=38&animation=fadeIn" alt="Machine Learning & AI Portfolio banner" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/aditya25bcy10173-a11y/M-L-Projects"><img src="https://img.shields.io/github/stars/aditya25bcy10173-a11y/M-L-Projects?style=for-the-badge&logo=github&label=STARS&color=F59E0B" alt="GitHub stars"></a>
+  <a href="https://github.com/aditya25bcy10173-a11y/M-L-Projects/fork"><img src="https://img.shields.io/github/forks/aditya25bcy10173-a11y/M-L-Projects?style=for-the-badge&logo=github&color=0EA5E9" alt="GitHub forks"></a>
+  <a href="https://github.com/aditya25bcy10173-a11y/M-L-Projects/issues"><img src="https://img.shields.io/github/issues/aditya25bcy10173-a11y/M-L-Projects?style=for-the-badge&color=8B5CF6" alt="Open issues"></a>
+</p>
+
+
 A collection of machine-learning, deep-learning, data-analysis, and applied AI experiments. Each project is kept in its own directory so its notebooks, application code, models, and assets remain together.
 
 <p align="center">
