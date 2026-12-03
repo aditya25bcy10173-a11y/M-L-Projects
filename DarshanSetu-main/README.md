@@ -102,7 +102,7 @@ python -m venv .venv
 Activate the environment and install the ML dependencies:
 
 ```bash
-pip install -r requirements.txt
+pip install -r ml-engine/requirements.txt
 ```
 
 The traffic-predictor submodule has its own requirements file; see `ml-engine/traffic_predictor/README.md`.
