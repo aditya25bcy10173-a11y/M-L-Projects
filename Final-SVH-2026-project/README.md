@@ -72,7 +72,7 @@ python -m venv .venv
 source .venv/bin/activate
 ```
 
-Install the libraries used by the notebooks and training scripts:
+This repository currently does not include a `requirements.txt` or `pyproject.toml`. Install the libraries used by the notebooks and training scripts directly:
 
 ```bash
 pip install pandas numpy openpyxl scikit-learn torch joblib matplotlib seaborn lightgbm xgboost catboost streamlit
