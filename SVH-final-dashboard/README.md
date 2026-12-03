@@ -68,7 +68,13 @@ SVH-final-dashboard/
 
 ```bash
 cd SVH-final-dashboard
+Install the dependencies declared in `package.json`:
+
+```bash
 npm install
+```
+
+This frontend uses `package.json` rather than a Python `requirements.txt` file.
 npm run dev
 ```
 
