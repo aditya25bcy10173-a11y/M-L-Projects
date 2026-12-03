@@ -62,7 +62,13 @@ posture-pal/
 
 ```bash
 cd posture-pal
+Install the dependencies declared in `package.json`:
+
+```bash
 npm install
+```
+
+This frontend uses `package.json` rather than a Python `requirements.txt` file.
 npm run dev
 ```
 
