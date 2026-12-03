@@ -47,7 +47,11 @@ flowchart LR
 
 ```bash
 cd DarshanSetu-main/frontend
+Install the frontend dependencies declared in `package.json`:
+
+```bash
 npm install
+```
 npm run dev
 ```
 
