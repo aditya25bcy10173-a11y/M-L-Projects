@@ -78,7 +78,13 @@ AI Early Detector main/
 
 ```bash
 cd "AI Early Detector main"
+Install the dependencies declared in the project's `package.json`:
+
+```bash
 npm install
+```
+
+This project uses `package.json` (and its lockfile, if present) rather than a Python `requirements.txt` file.
 npm run dev
 ```
 
