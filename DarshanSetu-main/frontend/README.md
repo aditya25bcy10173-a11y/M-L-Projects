@@ -1,16 +1,73 @@
-# React + Vite
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,35:1D4ED8,70:7C3AED,100:DB2777&height=190&section=header&text=DarshanSetu%20Dashboard&fontSize=36&fontColor=FFFFFF&fontAlignY=38" width="100%" alt="DarshanSetu dashboard">
+</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black&style=for-the-badge">
+  <img src="https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white&style=for-the-badge">
+  <img src="https://img.shields.io/badge/Socket.IO-client-010101?logo=socketdotio&logoColor=white&style=for-the-badge">
+  <img src="https://img.shields.io/github/stars/aditya25bcy10173-a11y/M-L-Projects?style=for-the-badge&logo=github&label=Portfolio%20stars&color=F59E0B">
+</p>
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+# DarshanSetu — Frontend Dashboard
 
-Currently, two official plugins are available:
+The React dashboard for the DarshanSetu temple-operations project. This package provides the browser interface and includes Socket.IO client support for communicating with a real-time backend.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What it does
 
-## React Compiler
+- Provides the dashboard shell and reusable React components.
+- Uses Recharts for charts and Lucide React for icons.
+- Includes a Socket.IO client dependency for real-time event integration.
+- Is built and served with Vite.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The frontend README describes this package only; the parent repository contains separate backend, IoT, configuration, and ML-engine modules.
 
-## Expanding the Oxlint configuration
+## Frontend flow
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```mermaid
+flowchart LR
+  U[Operator] --> R[React application]
+  R --> C[Dashboard components]
+  C --> V[Charts and visual indicators]
+  R <--> S[Socket.IO client]
+  S <--> B[DarshanSetu backend]
+```
+
+## Stack
+
+- React 19 and React DOM
+- Vite and the React plugin
+- Socket.IO client
+- Recharts
+- Lucide React
+- Oxlint
+
+## Run locally
+
+**Prerequisites:** Node.js compatible with the installed Vite version and npm.
+
+```bash
+cd DarshanSetu-main/frontend
+npm install
+npm run dev
+```
+
+Create a production build:
+
+```bash
+npm run build
+npm run preview
+```
+
+Run lint checks with:
+
+```bash
+npm run lint
+```
+
+## Backend connection
+
+The package includes the Socket.IO client dependency. Configure the frontend's backend endpoint using the actual application configuration before connecting it to a running backend; do not assume a production endpoint is available by default.
+
+## License
+
+No project-specific license file was identified.
